@@ -7,19 +7,65 @@
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
     <style>
         body{
-            background-color: cyan;
+            background: linear-gradient(cyan,gold,rgb(103, 214, 136));
             color: black;
             font-family: Georgia, 'Times New Roman', Times, serif;
         }
+        nav{
+            background: linear-gradient(pink,gold);
+            padding: 15px;
+            text-align: center;
+        }
+          nav a{
+            margin: 10px;
+            text-decoration: none;
+        }
+        nav a:hover{
+            color:crimson;
+        }
+.dark{
+    background: #222;
+    color: white;
+
+}
+.dark nav{
+    background-color: #333;
+}
+.dark.project{
+    background-color: #444;
+}
+button{
+    background: linear-gradient(pink,rgb(17, 226, 160));
+    color: black;
+    border: 2px solid black;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 15px;
+    font-weight: 15px;
+    cursor: pointer;
+    margin-left: 15px;
+}
+.dark button{
+    background: linear-gradient(#555,#222);
+    color:white;
+    border:2px solid white;
+}
+button:hover{
+    background: linear-gradient(rgb(250, 208, 126),blue);
+    color: black;
+    transform: scale(1.1);
+}
     </style>
 </head>
 <body>
     <nav class="navbar navbar-expand navbar-light">
+
 <a href="#home" class="navbar-brand">cody</a>
 <div>
     <a href="#home" class="navbar-link">home</a>
      <a href="#about" class="navbar-link">about</a>
      <a href="#project" class="navbar-link">project</a>
+     <button onclick="ChangeTheme()" id="btn">Darkmode</button>
 </div>
     </nav>
     <header id="home" class="text-center p-5">
@@ -43,6 +89,7 @@
             <li>learnt javascript</li>
         </ul>
     </div>
+    <section id="project">
     <h2>my projects</h2>
     <div class="row">
 <div class="col-md-6">
@@ -74,8 +121,21 @@
 </div>
 </div>
     </div>
+      </section>
     <footer class="">
 <p>@ 2027 cody my portfolio</p>
     </footer>
+<script>
+    function ChangeTheme(){
+        document.body.classList.toggle("dark");
+        let btn = document.getElementById("btn");
+    if(document.body.classList.contains("dark")){
+        btn.innerText="Light Mode"
+    }
+    else{
+        btn.innerText="Dark Mode";
+    }
+    }
+</script>
 </body>
 </html>
