@@ -7,10 +7,54 @@
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
     <style>
         body{
-            background-color: cyan;
+            background: linear-gradient(pink,rgb(108, 230, 108));
             color: black;
             font-family: Georgia, 'Times New Roman', Times, serif;
         }
+         nav{
+            background: linear-gradient(pink,gold);
+            padding: 15px;
+            text-align: center;
+        }
+          nav a{
+            margin: 10px;
+            text-decoration: none;
+        }
+        nav a:hover{
+            color:crimson;
+        }
+.dark{
+    background: #222;
+    color: white;
+
+}
+.dark nav{
+    background-color: #333;
+}
+.dark.project{
+    background-color: #444;
+}
+button{
+    background: linear-gradient(pink,rgb(17, 226, 160));
+    color: black;
+    border: 2px solid black;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 15px;
+    font-weight: 15px;
+    cursor: pointer;
+    margin-left: 15px;
+}
+.dark button{
+    background: linear-gradient(#555,#222);
+    color:white;
+    border:2px solid white;
+}
+button:hover{
+    background: linear-gradient(rgb(250, 208, 126),blue);
+    color: black;
+    transform: scale(1.1);
+}
     </style>
 </head>
 <body>
@@ -19,7 +63,8 @@
 <div>
     <a href="#home" class="navbar-link">home</a>
      <a href="#about us"class="navbar-link">about us</a>
- <a href="#cafe"class="navbar-link">cafe</a>
+     <a href="#cafe" class="navbar-link">cafe</a>
+  <button onclick="ChangeTheme()"id="btn">Darkmode</button>
 </div>
     </nav>
     <header id="home" class="text-center p-5">
@@ -29,18 +74,14 @@
         <p>i love shushi and ramen the most</p>
          <a href="#projects" class="btn">explore my pro dishes</a>
     </header>
-    <section id="about" class="container text-container p-5">
+    <section id="about us" class="container text-container p-5">
         <h2>about us</h2>
 <p>we cook fresh and maintain cleanliness we will show how we maintain our kitchen</p>
 
-<iframe
-  width="560"
-  height="315"
+<iframe width="560" height="315"
   src="https://www.youtube.com/embed/xFpgeGG2JNU?start=24"
-  title="YouTube video player"
-  frameborder="0"
-  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-  referrerpolicy="strict-origin-when-cross-origin"
+  title="Our kitchen"
+  allow="autoplay; encrypted-media; picture-in-picture"
   allowfullscreen>
 </iframe>
 <ol>
@@ -51,8 +92,8 @@
           <li> crossaint</li>
           <li>sandwitch</li>
           <li>coffee</li>
-</ol>
-    <h2>my story</h2>
+<h2 id="cafe">Our types of food</h2>
+<ol>
     <div class="row">
 <div class="col-md-6">
 <div class="card">
@@ -86,9 +127,28 @@ A little place with big dreams, warm hearts, and endless cups of happiness.
 This isn't just a café. It's a piece of my heart, built with passion, courage, and love.
 
 Little Bean Cafe – Sip, Smile, Repeat!</p>
-<iframe src="https://www.youtube.com/watch?v=cIQpnNMsTCw" frameborder="0"></iframe>
+<iframe width="560" height="315"
+  src="https://www.youtube.com/embed/cIQpnNMsTCw"
+  title="My story"
+  allow="autoplay; encrypted-media; picture-in-picture"
+  allowfullscreen>
+</iframe>
 </div>
+</div>
+</div>
+</section>
 <footer>@2027 Naomika little bean cafe</footer>
-    </section>
+<script>
+    function ChangeTheme(){
+        document.body.classList.toggle("dark");
+        let btn = document.getElementById("btn");
+    if(document.body.classList.contains("dark")){
+        btn.innerText="Light Mode"
+    }
+    else{
+        btn.innerText="Dark Mode";
+    }
+    }
+</script>
 </body>
 </html> 
